@@ -1,0 +1,6 @@
+"use strict";
+const menu=document.querySelector(".menu"), links=document.getElementById("links");
+menu.addEventListener("click",()=>{const open=links.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");menu.setAttribute("aria-expanded","false");}));
+document.querySelectorAll(".select").forEach(a=>a.addEventListener("click",()=>{document.getElementById("service").value=a.dataset.service;}));
+document.getElementById("quote").addEventListener("submit",e=>{e.preventDefault();const form=new FormData(e.currentTarget);const subject="Cotización TOLVEX: "+form.get("service");const body="Hola, TOLVEX.\n\nNegocio: "+form.get("business")+"\nServicio: "+form.get("service")+"\n\nDescripción:\n"+form.get("message");document.getElementById("status").textContent="Se abrirá tu aplicación de correo. Si no se abre, escribe a tolvexgpt@gmail.com.";location.href="mailto:tolvexgpt@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);});
